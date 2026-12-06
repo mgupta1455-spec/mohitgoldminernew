@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover lets the game use the full screen on phones with a notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gold Miner</title>
+  <meta name="description" content="A Gold Miner game built with HTML5 Canvas and vanilla JavaScript." />
+  <meta name="theme-color" content="#3b2616" />
+
+  <!-- Lets players "Add to Home Screen" and launch the game full screen -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-box" class="game-box">
+    <canvas id="game"></canvas>
+
+    <!-- Small buttons floating over the game -->
+    <div class="controls">
+      <button id="dyn-btn" class="ctrl">Dynamite (0)</button>
+      <button id="music-btn" class="ctrl">Music: On</button>
+      <button id="sound-btn" class="ctrl">Sound: On</button>
+      <button id="fs-btn" class="ctrl">Full Screen</button>
+    </div>
+
+    <!-- Start screen / game over -->
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h2 id="overlay-title">Gold Miner</h2>
+        <p id="overlay-text">
+          Grab enough gold before time runs out to reach the goal.<br />
+          Click, tap, or press <kbd>Space</kbd> / <kbd>↓</kbd> to drop the hook.<br />
+          Press <kbd>↑</kbd> or <kbd>D</kbd> to use dynamite on a heavy rock.
+        </p>
+        <button id="overlay-btn">Start Game</button>
+      </div>
+    </div>
+
+    <!-- Shop shown between levels -->
+    <div id="shop" class="overlay hidden">
+      <div class="panel shop-panel">
+        <h2 id="shop-title">Level complete!</h2>
+        <p class="shop-info">
+          Money: <strong id="shop-money">$0</strong>
+          &nbsp;·&nbsp; Next goal: <strong id="shop-goal">$0</strong>
+        </p>
+        <div id="shop-items" class="shop-items"></div>
+        <p class="shop-note">Money you spend counts against your next goal.</p>
+        <button id="shop-next">Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
